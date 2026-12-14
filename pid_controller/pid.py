@@ -21,6 +21,8 @@ class PID:
             + self.kd * derivative
         )
 
+        output = max(-100, min(100, output))
+
         self.previous_error = error
         return output
 
@@ -34,4 +36,8 @@ if __name__ == "__main__":
         dt=1.0
     )
 
+    print("PID Controller Test")
+    print("-------------------")
+    print("Setpoint:", 100)
+    print("Measurement:", 80)
     print("PID Output:", output)
