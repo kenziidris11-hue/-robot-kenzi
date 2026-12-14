@@ -7,6 +7,9 @@ class PID:
         self.previous_error = 0
 
     def compute(self, setpoint, measurement, dt):
+        if dt <= 0:
+            raise ValueError("dt must be greater than zero")
+
         error = setpoint - measurement
 
         self.integral += error * dt
